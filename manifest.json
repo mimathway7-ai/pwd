@@ -1,0 +1,73 @@
+{
+  "id": "com.qoffasmart.pwa",
+  "name": "Qoffa Smart - توصيل الخضر والفواكه الطازجة",
+  "short_name": "Qoffa",
+  "description": "منصة ذكية لتوصيل الخضر والفواكه الطازجة والعضوية مباشرة إلى باب منزلك في الدار البيضاء",
+  "start_url": "/?utm_source=pwa&utm_medium=standalone",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2E8B57",
+  "background_color": "#ffffff",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["shopping", "food"],
+  "icons": [
+    {
+      "src": "assets/PWA/android/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/PWA/android/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/PWA/android/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/PWA/android/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/PWA/ios/180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "تصفح المنتجات",
+      "short_name": "المنتجات",
+      "description": "تصفح جميع المنتجات المتاحة",
+      "url": "/products.html?utm_source=pwa&utm_medium=shortcut",
+      "icons": [
+        {
+          "src": "assets/PWA/android/launchericon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "الطلبات",
+      "short_name": "الطلبات",
+      "description": "عرض طلباتك",
+      "url": "/order.html?utm_source=pwa&utm_medium=shortcut",
+      "icons": [
+        {
+          "src": "assets/PWA/android/launchericon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

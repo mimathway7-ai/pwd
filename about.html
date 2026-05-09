@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qoffa Smart - من نحن</title>
+    
+    <!-- Favicon & PWA Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/PWA/android/launchericon-48x48.png">
+    <link rel="apple-touch-icon" href="assets/PWA/ios/180.png">
+    
+    <!-- PWA Manifest & Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2E8B57">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Qoffa Smart">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/cart.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+    <link rel="stylesheet" href="assets/css/reorder-popup.css">
+    <link rel="stylesheet" href="assets/css/confirmation-modal.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Image Optimizer -->
+    <script src="assets/js/image-optimizer.js"></script>
+</head>
+<body>
+    <!-- 🔝 شريط التنقل المتطور -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.png" alt="Qoffa Smart" class="logo-img">
+                    <span class="logo-text">Qoffa Smart</span>
+                </a>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="products.html" class="nav-link"><i class="fas fa-store"></i> المنتجات</a></li>
+                    <li><a href="about.html" class="nav-link active"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    <li><a href="contact.html" class="nav-link"><i class="fas fa-phone-alt"></i> اتصل بنا</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 🎯 Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title animate__animated animate__fadeInDown">Qoffa Smart</h1>
+                <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">
+                    منصة ذكية لتوصيل الخضر والفواكه الطازجة محليًا
+                </p>
+                <p class="hero-description animate__animated animate__fadeIn animate__delay-2s">
+                    نحن حلًا مبتكرًا يجمع بين جودة المنتجات الطازجة وتكنولوجيا التوصيل الحديثة لتوفير تجربة تسوق استثنائية تتيح لك الحصول على أفضل المنتجات الزراعية مباشرة إلى باب منزلك.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎴 تعريف المشروع -->
+    <section class="project-definition">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">تعريف المشروع</h2>
+                <p class="section-subtitle">رؤيتنا، مهمتنا، وقيمنا الأساسية</p>
+            </div>
+            
+            <div class="definition-content">
+                <div class="definition-text">
+                    <p>
+                        Qoffa Smart هو مشروع تجاري وخدمة لوجستية محلية رائدة، متخصص في توفير وتوصيل الخضر والفواكه الطازجة يوميًا للعملاء داخل المدن والأحياء. نحن نؤمن بأن الحصول على منتجات طازجة وعالية الجودة يجب أن يكون حقًا أساسيًا للجميع، وليس رفاهية.
+                    </p>
+                    
+                    <div class="highlight">
+                        <h3>🧠 فلسفتنا</h3>
+                        <p>
+                            نعتمد على ثلاثة مبادئ أساسية: <strong>الجودة</strong> في المنتجات، <strong>الشفافية</strong> في الأسعار، و<strong>السرعة</strong> في التوصيل. هذه الركائز الثلاث هي ما يميزنا ويرضي عملائنا.
+                        </p>
+                    </div>
+                    
+                    <p>
+                        المشروع يعالج تحديات حقيقية يواجهها المستهلك العصري: ضياع الوقت الثمين في الأسواق، غياب الشفافية في الأسعار، تفاوت الجودة بين المنتجات، والتعب اليومي في عمليات الشراء التقليدية.
+                    </p>
+                    
+                    <p>
+                        Qoffa Smart تقدم حلًا عمليًا وعصريًا وقابلًا للتوسع، يجمع بين الحكمة التقليدية في اختيار المنتجات الطازجة والابتكار التكنولوجي في نظم التوصيل والخدمة.
+                    </p>
+                </div>
+                
+                <div class="definition-visual">
+                    <div class="visual-card">
+                        <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.8rem;">🎯 ماذا نقدم؟</h3>
+                        <ul style="list-style: none; padding-right: 20px;">
+                            <li style="margin-bottom: 15px; padding-right: 30px; position: relative;">
+                                <i class="fas fa-check" style="color: var(--primary); position: absolute; right: 0; top: 5px;"></i>
+                                منتجات طازجة يوميًا من المزارع المحلية
+                            </li>
+                            <li style="margin-bottom: 15px; padding-right: 30px; position: relative;">
+                                <i class="fas fa-check" style="color: var(--primary); position: absolute; right: 0; top: 5px;"></i>
+                                توصيل سريع خلال 2-4 ساعات
+                            </li>
+                            <li style="margin-bottom: 15px; padding-right: 30px; position: relative;">
+                                <i class="fas fa-check" style="color: var(--primary); position: absolute; right: 0; top: 5px;"></i>
+                                أسعار تنافسية بدون وسطاء
+                            </li>
+                            <li style="margin-bottom: 15px; padding-right: 30px; position: relative;">
+                                <i class="fas fa-check" style="color: var(--primary); position: absolute; right: 0; top: 5px;"></i>
+                                ضمان الجودة والرضا التام
+                            </li>
+                            <li style="margin-bottom: 15px; padding-right: 30px; position: relative;">
+                                <i class="fas fa-check" style="color: var(--primary); position: absolute; right: 0; top: 5px;"></i>
+                                خدمة عملاء متاحة 24/7
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🔍 المشكلة والحل -->
+    <section class="problem-solution">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">المشكلة والحل</h2>
+                <p class="section-subtitle">التحديات التي نواجهها والحلول التي نقدمها</p>
+            </div>
+            
+            <div class="problem-solution-grid">
+                <div class="problem-card">
+                    <h3>🔍 المشكلة في السوق التقليدي</h3>
+                    <ul class="problem-list">
+                        <li>تعدد الوسطاء والموردين مما يؤدي إلى ارتفاع الأسعار بشكل غير مبرر</li>
+                        <li>غياب التنظيم والرقابة على جودة المنتجات المعروضة</li>
+                        <li>تجربة زبون ضعيفة وعدم وجود ضمانات للرضا</li>
+                        <li>الاعتماد الكلي على السوق اليومي وتقلباته</li>
+                        <li>عدم استقرار الأسعار وتغيرها بشكل يومي</li>
+                        <li>صعوبة الوصول إلى منتجات متنوعة وذات جودة عالية</li>
+                    </ul>
+                    <p>
+                        هذه التحديات تؤدي إلى إهدار الوقت والمال، وتقلل من جودة حياة المستهلك الذي يبحث عن البساطة والجودة في نفس الوقت.
+                    </p>
+                </div>
+                
+                <div class="solution-card">
+                    <h3>💡 الحل الذي نقدمه</h3>
+                    <ul class="solution-list">
+                        <li>نموذج طلب مسبق يقلل من الهدر ويزيد الكفاءة</li>
+                        <li>اختيار المنتجات بعناية من أفضل المزارع المحلية</li>
+                        <li>توصيل قصير المدى داخل نفس المنطقة لتقليل الوقت</li>
+                        <li>تنظيم الكميات بدقة لتقليل التلف والهدر</li>
+                        <li>أسعار ثابتة وشفافة طوال الأسبوع</li>
+                        <li>ضمان الجودة والاستبدال في حالة عدم الرضا</li>
+                    </ul>
+                    <p>
+                        📦 النتيجة: منتج طازج، ثمن مستقر، خسائر أقل، ورضا زبون أعلى. نحن لا نبيع فقط منتجات، نبيع راحة البال والثقة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📊 نموذج العمل -->
+    <section class="business-model">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">نموذج العمل</h2>
+                <p class="section-subtitle">كيف نعمل وننمو</p>
+            </div>
+            
+            <div class="model-steps">
+                <div class="model-step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <h3 class="step-title">الطلب المسبق</h3>
+                    <p>
+                        نعتمد على نظام الطلب المسبق الذي يمكننا من تنظيم الكميات المطلوبة بدقة، مما يقلل من الهدر ويضمن نضارة المنتجات.
+                    </p>
+                </div>
+                
+                <div class="model-step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3 class="step-title">التزوّد المباشر</h3>
+                    <p>
+                        نتعامل مباشرة مع المزارع المحلية والموردين الموثوقين، متجاوزين الوسطاء لتقديم أسعار تنافسية وجودة ممتازة.
+                    </p>
+                </div>
+                
+                <div class="model-step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3 class="step-title">مراقبة الجودة</h3>
+                    <p>
+                        كل منتج يمر عبر عملية فرز صارمة لضمان الجودة والنضارة قبل تحضيره للتوصيل إلى عملائنا.
+                    </p>
+                </div>
+                
+                <div class="model-step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3 class="step-title">التوصيل الذكي</h3>
+                    <p>
+                        نستخدم نظام توصيل ذكي يعتمد على التجميع الجغرافي للطلبات لتقليل وقت التوصيل وتكاليفه.
+                    </p>
+                </div>
+            </div>
+            
+            <div style="background: white; padding: 40px; border-radius: var(--radius-lg); margin-top: 50px; box-shadow: var(--shadow);">
+                <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.6rem;">📈 مصادر الدخل</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;" class="revenue-sources-grid">
+                    <div style="text-align: center; padding: 20px; background: rgba(46, 139, 87, 0.05); border-radius: var(--radius);">
+                        <i class="fas fa-chart-line" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                        <h4 style="margin-bottom: 10px; color: var(--dark);">هامش الربح</h4>
+                        <p style="color: var(--text-light);">هامش ربح معقول على كل طلب مبني على حجم الطلبات</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px; background: rgba(255, 152, 0, 0.05); border-radius: var(--radius);">
+                        <i class="fas fa-calendar-alt" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 15px;"></i>
+                        <h4 style="margin-bottom: 10px; color: var(--dark);">الاشتراكات</h4>
+                        <p style="color: var(--text-light);">عروض اشتراك أسبوعية وشهرية للعائلات والعملاء الدائمين</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px; background: rgba(255, 107, 107, 0.05); border-radius: var(--radius);">
+                        <i class="fas fa-handshake" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 15px;"></i>
+                        <h4 style="margin-bottom: 10px; color: var(--dark);">الشراكات</h4>
+                        <p style="color: var(--text-light);">شراكات مع مؤسسات وشركات لتوصيل منتجاتهم</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎯 القيمة المضافة -->
+    <section class="value-proposition">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">القيمة المضافة</h2>
+                <p class="section-subtitle">ما يميزنا عن الآخرين</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="value-title">جودة مضمونة</h3>
+                    <p>نضمن لكم منتجات طازجة وعالية الجودة، مختارة بعناية من أفضل المصادر المحلية.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="value-title">شفافية تامة</h3>
+                    <p>أسعار واضحة وثابتة بدون مفاجآت. تعرف بالضبط على ما تدفع ولماذا.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="value-title">توفير الوقت</h3>
+                    <p>لا حاجة للذهاب إلى السوق. منتجاتك تصل إليك وأنت في منزلك أو عملك.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="value-title">سرعة التوصيل</h3>
+                    <p>نظام توصيل ذكي يضمن وصول منتجاتك في أسرع وقت ممكن.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="value-title">دعم المحلي</h3>
+                    <p>نعطي الأولوية للمزارع والموردين المحليين، مما يدعم الاقتصاد المحلي.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="value-title">دعم فني</h3>
+                    <p>فريق دعم متاح 24/7 للرد على استفساراتكم وحل أي مشكلة تواجهكم.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🚀 الرؤية المستقبلية -->
+    <section class="future-vision">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: white;">الرؤية المستقبلية</h2>
+                <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8);">حيث نتجه وما نطمح لتحقيقه</p>
+            </div>
+            
+            <div class="vision-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3 style="color: white; margin-bottom: 15px;">البداية القوية</h3>
+                        <p style="color: rgba(255, 255, 255, 0.9);">
+                            إطلاق الخدمة في منطقة واحدة، بناء قاعدة عملاء مخلصين، وتحسين العمليات التشغيلية.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h3 style="color: white; margin-bottom: 15px;">التوسع الجغرافي</h3>
+                        <p style="color: rgba(255, 255, 255, 0.9);">
+                            التوسع إلى 3 مناطق جديدة، إضافة منتجات محلية إضافية، وتطوير تطبيق جوال متكامل.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-content">
+                        <h3 style="color: white; margin-bottom: 15px;">التميز التقني</h3>
+                        <p style="color: rgba(255, 255, 255, 0.9);">
+                            تطوير نظام ذكاء اصطناعي للتنبؤ بالطلب، إطلاق نظام الاشتراكات الذكية، والتوسع إلى 10 مناطق.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2027</div>
+                    <div class="timeline-content">
+                        <h3 style="color: white; margin-bottom: 15px;">الريادة المحلية</h3>
+                        <p style="color: rgba(255, 255, 255, 0.9);">
+                            أن نصبح المنصة الرائدة في مجال التوصيل المحلي للمنتجات الطازجة على مستوى المملكة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 80px;">
+                <h3 style="font-size: 2rem; margin-bottom: 30px; color: white;">🎯 رؤيتنا الطموحة</h3>
+                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto; color: rgba(255, 255, 255, 0.9); line-height: 1.8;">
+                    أن تصبح Qoffa Smart المرجع المحلي الموثوق لتوصيل المنتجات الطازجة اليومية، ومنصة رقمية رائدة للتجارة المحلية، واسمًا يعرفه ويثق به كل بيت في المملكة. نطمح لأن نكون الجسر الذي يربط بين المنتج المحلي والمستهلك النهائي بأفضل شكل ممكن.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📞 CTA Section -->
+    <section class="about-cta">
+        <div class="container">
+            <h2 class="cta-title">هل أنت مستعد لتجربة Qoffa Smart؟</h2>
+            <p style="font-size: 1.3rem; max-width: 700px; margin: 0 auto 40px; opacity: 0.95;">
+                انضم إلى آلاف العائلات التي تثق بنا في توفير احتياجاتهم اليومية من المنتجات الطازجة. جودة، سرعة، وثقة في كل طلب.
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="products.html" class="btn btn-primary">
+                    <i class="fas fa-store"></i> تصفح المنتجات
+                </a>
+                <a href="contact.html" class="btn btn-outline">
+                    <i class="fas fa-phone-alt"></i> تواصل معنا
+                </a>
+                <a href="https://wa.me/212668676565" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> طلب عبر واتساب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📱 Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/images/logo.png" alt="Qoffa Smart">
+                        <h3>Qoffa Smart</h3>
+                    </a>
+                    <p class="footer-description">
+                        منصة ذكية لتوصيل الخضر والفواكه الطازجة محليًا. نقدم حلًا مبتكرًا يجمع بين جودة المنتجات وتكنولوجيا التوصيل الحديثة لراحتك ورضاك.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/212668676565" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="products.html"><i class="fas fa-store"></i> جميع المنتجات</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>فئات المنتجات</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=fruits"><i class="fas fa-apple-alt"></i> فواكه طازجة</a></li>
+                        <li><a href="products.html?category=vegetables"><i class="fas fa-carrot"></i> خضروات الموسم</a></li>
+                        <li><a href="products.html?category=herbs"><i class="fas fa-leaf"></i> أعشاب وسلطات</a></li>
+                        <li><a href="products.html?category=bundles"><i class="fas fa-gift"></i> الباقات الجاهزة</a></li>
+                        <li><a href="#"><i class="fas fa-percent"></i> العروض الخاصة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>معلومات التواصل</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <a href="tel:+212668676565">+212668-676565</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <a href="https://wa.me/212668676565" target="_blank">واتساب: <span style="direction: ltr; unicode-bidi: embed;">+212668-676565</span></a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <a href="mailto:info@qoffasmart.ma">info@qoffasmart.ma</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>يومياً: 8:00 صباحاً - 10:00 مساءً</div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>الدار البيضاء، المملكة المغربية</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-policies">
+                    <a href="terms.html">الشروط والأحكام</a>
+                    <span>|</span>
+                    <a href="return-policy.html">سياسة الإرجاع</a>
+                </div>
+                <p>&copy; 2024 Qoffa Smart. جميع الحقوق محفوظة. | تصميم وتطوير بكل فخر واعتزاز</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- واتساب عائم -->
+    <a href="https://wa.me/212668676565" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- زر العودة للأعلى -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">
+                <i class="fas fa-shopping-cart"></i> 
+                سلة التسوق
+            </h2>
+            <div class="cart-header-actions">
+                <button class="cart-close" id="cartClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart fa-3x"></i>
+                <p>السلة فارغة</p>
+                <a href="products.html" class="btn btn-primary">تصفح المنتجات</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="total-indicator" id="totalIndicator">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                    <span class="total-icon">💰</span>
+                    <span class="total-text" id="sidebarTotalText">المجموع الإجمالي: 0.00 درهم</span>
+                </div>
+                <div class="min-order-msg" id="sidebarMinOrderMsg">
+                    <i class="fas fa-exclamation-triangle"></i> الحد الأدنى للطلب هو 150 درهم
+                </div>
+            </div>
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span class="cart-total-price" id="cartTotalPrice">0.00 درهم</span>
+            </div>
+            <button class="cart-checkout" id="cartCheckout">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">
+            <img src="assets/images/logo.png" alt="Qoffa Smart">
+        </div>
+        <div class="loader-spinner"></div>
+        <div class="loader-text">جاري التحميل...</div>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="confirmation-content">
+            <div class="confirmation-icon">
+                <i class="fas fa-trash-alt"></i>
+            </div>
+            <h2 class="confirmation-title">حذف من السلة</h2>
+            <p class="confirmation-message">
+                هل أنت متأكد من حذف 
+                <span class="confirmation-product-name" id="confirmProductName">المنتج</span>
+                من السلة؟
+            </p>
+            <div class="confirmation-actions">
+                <button class="confirmation-btn confirmation-btn-cancel" onclick="cancelDelete()">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+                <button class="confirmation-btn confirmation-btn-delete" onclick="confirmProductDelete()">
+                    <i class="fas fa-trash-alt"></i> حذف
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ==================== GLOBAL VARIABLES ====================
+        let cart = JSON.parse(localStorage.getItem('qoffaCart')) || [];
+        let pendingDeleteId = null; // Variable pour stocker l'ID du produit à supprimer
+        
+        // ==================== HELPER FUNCTIONS ====================
+        function showLoader(show = true) {
+            const loader = document.getElementById('loader');
+            if (loader) loader.classList.toggle('active', show);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            
+            // Remove previous toasts
+            document.querySelectorAll('.toast').forEach(t => t.remove());
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function handleImageError(img) {
+            const name = img.alt || 'Qoffa';
+            img.src = `https://via.placeholder.com/300/2E8B57/ffffff?text=${encodeURIComponent(name.substring(0, 10))}`;
+            img.onerror = null;
+        }
+
+        // ==================== CONFIRMATION MODAL FUNCTIONS ====================
+        function showConfirmationModal(productId, productName) {
+            console.log('showConfirmationModal called with:', productId, productName);
+            pendingDeleteId = productId;
+            
+            // Afficher le nom du produit dans le modal
+            const confirmProductName = document.getElementById('confirmProductName');
+            if (confirmProductName) {
+                confirmProductName.textContent = productName || 'المنتج';
+            }
+            
+            // Afficher le modal
+            const modal = document.getElementById('confirmationModal');
+            if (modal) {
+                modal.classList.add('active');
+                console.log('Modal activated');
+            } else {
+                console.error('Confirmation modal not found!');
+            }
+        }
+
+        function cancelDelete() {
+            console.log('cancelDelete called');
+            pendingDeleteId = null;
+            
+            const modal = document.getElementById('confirmationModal');
+            if (modal) {
+                modal.classList.remove('active');
+                console.log('Modal deactivated');
+            }
+        }
+
+        function confirmProductDelete() {
+            console.log('confirmProductDelete called, pendingDeleteId:', pendingDeleteId);
+            
+            if (pendingDeleteId) {
+                // Supprimer le produit du panier
+                const productIdNum = parseInt(pendingDeleteId);
+                const productToRemove = cart.find(item => parseInt(item.id) === productIdNum);
+                const productName = productToRemove ? (productToRemove.name || productToRemove.name_fr) : 'المنتج';
+                
+                // Filtrer le panier pour retirer le produit
+                cart = cart.filter(item => parseInt(item.id) !== productIdNum);
+                
+                // Sauvegarder et mettre à jour
+                saveCart();
+                renderCartItems();
+                updateCartSidebar();
+                
+                // Afficher un message de confirmation
+                showToast(`✅ تم إزالة ${productName} من السلة`, 'success');
+                
+                // Fermer le modal
+                cancelDelete();
+            }
+        }
+
+        // ==================== CART FUNCTIONS ====================
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = count);
+            localStorage.setItem('qoffaCart', JSON.stringify(cart));
+            updateCartSidebar();
+        }
+
+        function saveCart() {
+            localStorage.setItem('qoffaCart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartSidebar();
+        }
+
+        function renderCartItems() {
+            updateCartSidebar();
+        }
+
+        function removeFromCart(productId) {
+            const productIdNum = parseInt(productId);
+            const productToRemove = cart.find(item => parseInt(item.id) === productIdNum);
+            
+            if (productToRemove) {
+                showConfirmationModal(productIdNum, productToRemove.name || productToRemove.name_fr);
+            }
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartCount();
+            }
+        }
+
+        function increaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += 1;
+                updateCartCount();
+            }
+        }
+
+        function decreaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item && item.quantity > 1) {
+                item.quantity -= 1;
+                updateCartCount();
+            } else if (item && item.quantity === 1) {
+                removeFromCart(productId);
+            }
+        }
+
+        function clearCart() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة بالفعل', 'warning');
+                return;
+            }
+            cart = [];
+            updateCartCount();
+            showToast('تم حذف جميع المنتجات من السلة', 'success');
+        }
+
+        function updateCartSidebar() {
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotalPrice');
+            const weightText = document.getElementById('sidebarTotalText');
+            const weightMsg = document.getElementById('sidebarMinOrderMsg');
+            
+            if (!container) return;
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart fa-3x"></i>
+                        <p>السلة فارغة</p>
+                        <a href="products.html" class="btn btn-primary">تصفح المنتجات</a>
+                    </div>
+                `;
+                if (totalEl) totalEl.textContent = '0.00 درهم';
+                if (weightText) weightText.textContent = 'المجموع الإجمالي: 0.00 درهم';
+                if (weightMsg) weightMsg.style.display = 'none';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            let totalWeight = 0;
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                totalWeight += item.quantity * 0.5;
+                
+                const unit = item.unit || 'كيلو'; // fallback pour l'affichage du panier
+                
+                html += `
+                    <div class="cart-item">
+                        <img src="${item.image || 'https://via.placeholder.com/80'}" 
+                             alt="${item.name}" 
+                             class="cart-item-img" 
+                             onerror="handleImageError(this)">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name || item.name_fr}</div>
+                            <div class="cart-item-price">${item.price.toFixed(2)} درهم</div>
+                            <div class="cart-item-quantity-controls">
+                                <button class="qty-btn qty-minus" onclick="event.stopPropagation(); decreaseQuantity(${item.id})" title="تقليل">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" class="qty-input" value="${item.quantity}" 
+                                       onchange="updateQuantity(${item.id}, parseInt(this.value))" 
+                                       min="1" max="100">
+                                <span class="qty-unit">${unit}</span>
+                                <button class="qty-btn qty-plus" onclick="event.stopPropagation(); increaseQuantity(${item.id})" title="زيادة">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.id})" title="حذف">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            if (totalEl) totalEl.textContent = total.toFixed(2) + ' درهم';
+            
+            if (weightText) {
+                weightText.textContent = `المجموع الإجمالي: ${total.toFixed(2)} درهم`;
+            }
+            
+            // Enable/Disable checkout button based on total price
+            const checkoutBtn = document.getElementById('cartCheckout');
+            if (checkoutBtn) {
+                if (total >= 150) {
+                    checkoutBtn.disabled = false;
+                    checkoutBtn.style.opacity = '1';
+                    checkoutBtn.style.cursor = 'pointer';
+                } else {
+                    checkoutBtn.disabled = true;
+                    checkoutBtn.style.opacity = '0.5';
+                    checkoutBtn.style.cursor = 'not-allowed';
+                }
+            }
+            
+            if (weightMsg) {
+                weightMsg.style.display = total < 150 ? 'block' : 'none';
+            }
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            if (sidebar) {
+                sidebar.classList.toggle('active');
+                if (sidebar.classList.contains('active')) {
+                    updateCartSidebar();
+                }
+            }
+        }
+
+        function goToCheckout() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة! أضف بعض المنتجات أولاً', 'error');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (total < 150) {
+                showToast('الحد الأدنى للطلب هو 150 درهم', 'error');
+                return;
+            }
+            
+            window.location.href = 'order.html';
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 تهيئة صفحة من نحن...');
+            
+            showLoader(true);
+            updateCartCount();
+            
+            // إخفاء المحمل بعد 2 ثانية
+            setTimeout(() => {
+                showLoader(false);
+            }, 2000);
+            
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('mainHeader');
+                if (header) {
+                    header.classList.toggle('scrolled', window.scrollY > 50);
+                }
+                
+                const backToTop = document.getElementById('backToTop');
+                if (backToTop) {
+                    backToTop.classList.toggle('visible', window.scrollY > 300);
+                }
+            });
+            
+            // Back to top button
+            document.getElementById('backToTop')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+                document.getElementById('navMenu')?.classList.toggle('active');
+            });
+            
+            // Cart events
+            document.getElementById('cartBtn')?.addEventListener('click', toggleCart);
+            document.getElementById('cartClose')?.addEventListener('click', toggleCart);
+            document.getElementById('cartCheckout')?.addEventListener('click', goToCheckout);
+            
+            // Close cart when clicking outside (prevent during deletion)
+            document.addEventListener('click', (e) => {
+                if (window.preventCartClose) return; // Don't close if deletion just happened
+                
+                const sidebar = document.getElementById('cartSidebar');
+                const cartBtn = document.getElementById('cartBtn');
+                
+                if (sidebar && sidebar.classList.contains('active')) {
+                    if (!sidebar.contains(e.target) && !cartBtn.contains(e.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('navMenu')?.classList.remove('active');
+                });
+            });
+        });
+
+        // ==================== EXPOSE FUNCTIONS GLOBALLY ====================
+        window.cancelDelete = cancelDelete;
+        window.confirmProductDelete = confirmProductDelete;
+        window.showConfirmationModal = showConfirmationModal;
+        
+        // ==================== EXPOSE FUNCTIONS GLOBALLY ====================
+        // Fonction de suppression avec callback
+        window.deleteProductFromCart = function(productId, productName) {
+            cart = cart.filter(item => parseInt(item.id) !== productId);
+            saveCart();
+            renderCartItems();
+            updateCartSidebar();
+            // Keep cart sidebar open after deletion
+            const cartSidebar = document.getElementById('cartSidebar');
+            if (cartSidebar && !cartSidebar.classList.contains('active')) {
+                cartSidebar.classList.add('active');
+            }
+            const message = productName ? `✅ تم إزالة ${productName} من السلة` : 'تم إزالة المنتج من السلة';
+            showToast(message, 'success');
+        };
+
+        // Expose cart functions globally
+        window.addToCart = addToCart;
+        window.removeFromCart = removeFromCart;
+        window.clearCart = clearCart;
+        window.handleImageError = handleImageError;
+        window.updateQuantity = updateQuantity;
+        window.increaseQuantity = increaseQuantity;
+        window.decreaseQuantity = decreaseQuantity;
+        window.toggleCart = toggleCart;
+    </script>
+    
+    <!-- Confirmation Modal System -->
+    <script src="assets/js/confirmation-modal.js"></script>
+    
+    <script src="assets/js/last-order-tracker.js"></script>
+    <script src="assets/js/reorder-popup.js"></script>
+    
+    <!-- Complete Cart System -->
+    <script src="assets/js/cart-complete.js"></script>
+    
+    <script src="assets/js/about.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js').catch(err => {
+                    console.log('Service Worker registration failed:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

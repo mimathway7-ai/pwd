@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qoffa Smart - إتمام الطلب</title>
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/PWA/android/launchericon-48x48.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2E8B57">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Qoffa Smart">
+    <link rel="apple-touch-icon" href="assets/PWA/ios/180.png">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/cart.css">
+    <link rel="stylesheet" href="assets/css/order.css">
+    <link rel="stylesheet" href="assets/css/reorder-popup.css">
+    <link rel="stylesheet" href="assets/css/confirmation-modal.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
+    <style>
+        .order-hero {
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: white;
+            padding: 100px 0 70px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 88%, 0 96%);
+        }
+        .order-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 15% 85%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 85% 15%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+        .order-hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .order-hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        .order-hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+        .order-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+        }
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.5;
+        }
+        .progress-step.active { opacity: 1; }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .progress-step.active .step-number { background: white; color: #2E8B57; }
+        .step-label { font-size: 0.85rem; font-weight: 600; }
+        .progress-line {
+            width: 60px;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            margin: 0 10px;
+            margin-bottom: 24px;
+        }
+        .order-container {
+            max-width: 1200px;
+            margin: 80px auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            margin-bottom: 50px;
+            padding: 30px 0;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .order-summary-card, .order-form-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .order-summary-header, .order-form-header {
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: white;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+        }
+        .order-form-body { padding: 25px; }
+        .form-group { margin-bottom: 18px; }
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: #2E8B57;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(46,139,87,0.1);
+        }
+        .form-textarea { min-height: 80px; resize: vertical; }
+        .free-shipping-banner {
+            background: linear-gradient(135deg, rgba(46,139,87,0.08), rgba(60,179,113,0.06));
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            color: #2E8B57;
+        }
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: white;
+            flex: 1;
+            justify-content: center;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46,139,87,0.3);
+        }
+        .btn-outline {
+            background: white;
+            color: #2E8B57;
+            border: 2px solid #2E8B57;
+        }
+        .btn-outline:hover { background: #f0f8f0; }
+        .order-items-container { padding: 20px; }
+        .order-empty { text-align: center; padding: 40px 20px; color: #999; }
+        .order-empty-icon { font-size: 3rem; margin-bottom: 15px; color: #ddd; }
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+        .order-item:last-child { border-bottom: none; }
+        .order-item-remove {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: #fee;
+            color: #e53935;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .order-item-remove:hover { background: #e53935; color: white; }
+        .order-item-image { width: 60px; height: 60px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+        .order-item-image img { width: 100%; height: 100%; object-fit: cover; }
+        .order-item-details { flex: 1; }
+        .order-item-name { font-weight: 700; color: #333; margin-bottom: 4px; font-size: 0.9rem; }
+        .order-item-specs { font-size: 0.8rem; color: #777; display: flex; gap: 15px; }
+        .order-item-total { font-weight: 700; color: #2E8B57; font-size: 0.95rem; white-space: nowrap; }
+        .order-summary-footer { padding: 20px; border-top: 1px solid #f0f0f0; }
+        .order-total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .order-total-row.total { font-weight: 800; color: #2E8B57; font-size: 1.1rem; border-top: 2px solid #f0f0f0; padding-top: 12px; margin-top: 8px; }
+        .order-free-shipping-info {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        .suggested-section { margin-top: 50px; }
+        .suggested-header { text-align: center; margin-bottom: 30px; }
+        .suggested-header h2 { font-size: 1.8rem; color: #1a1a2e; margin-bottom: 8px; }
+        .suggested-header p { color: #777; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .product-image { width: 100%; height: 180px; overflow: hidden; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; }
+        .card-content { padding: 15px; }
+        .product-fr { font-weight: 700; font-size: 0.9rem; color: #333; margin-bottom: 4px; }
+        .unit-badge {
+            font-size: 0.7rem;
+            background: #e8f5e9;
+            color: #2E8B57;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .price { font-size: 1rem; font-weight: 800; color: #2E8B57; margin: 8px 0; }
+        .add-to-cart {
+            width: 100%;
+            padding: 8px;
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        .add-to-cart:hover { background: #1B5E20; }
+        
+        /* ==================== POST-ORDER POPUP STYLES ==================== */
+        .qoffa-success-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(0, 0, 0, 0.75) !important;
+            backdrop-filter: blur(5px) !important;
+            z-index: 100000 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            animation: popupFadeIn 0.3s ease !important;
+        }
+
+        @keyframes popupFadeIn {
+            from { background: rgba(0, 0, 0, 0) !important; backdrop-filter: blur(0px) !important; }
+            to { background: rgba(0, 0, 0, 0.75) !important; backdrop-filter: blur(5px) !important; }
+        }
+
+        .qoffa-success-popup {
+            background: #ffffff !important;
+            border-radius: 16px !important;
+            width: 340px !important;
+            max-width: 92vw !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+            position: relative !important;
+            z-index: 100001 !important;
+            animation: popupSlideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+            color: #333 !important;
+            font-family: 'Cairo', sans-serif !important;
+            direction: rtl !important;
+            text-align: right !important;
+            overflow: hidden !important;
+        }
+
+        @keyframes popupSlideUp {
+            from {
+                transform: scale(0.7) translateY(30px) !important;
+                opacity: 0 !important;
+            }
+            to {
+                transform: scale(1) translateY(0) !important;
+                opacity: 1 !important;
+            }
+        }
+
+        .qoffa-popup-header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: flex-start !important;
+            padding: 16px 20px !important;
+            border-bottom: none !important;
+            background: transparent !important;
+        }
+
+        .qoffa-popup-close {
+            background: none !important;
+            border: none !important;
+            font-size: 24px !important;
+            color: #999 !important;
+            cursor: pointer !important;
+            padding: 0 !important;
+            width: 32px !important;
+            height: 32px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .qoffa-popup-close:hover {
+            color: #333 !important;
+            transform: rotate(90deg) !important;
+        }
+
+        .qoffa-popup-content {
+            padding: 20px !important;
+            background: #ffffff !important;
+            color: #333 !important;
+        }
+
+        /* Success View */
+        .qoffa-success-view {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+            animation: viewFadeIn 0.3s ease !important;
+        }
+
+        @keyframes viewFadeIn {
+            from { opacity: 0 !important; }
+            to { opacity: 1 !important; }
+        }
+
+        .qoffa-success-icon {
+            width: 80px !important;
+            height: 80px !important;
+            border-radius: 50% !important;
+            background: linear-gradient(135deg, #2E8B57, #3CB371) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 40px !important;
+            color: white !important;
+            margin-bottom: 20px !important;
+            animation: pulseGreen 2s infinite !important;
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.7) !important;
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(46, 139, 87, 0) !important;
+            }
+        }
+
+        .qoffa-success-title {
+            font-size: 1.4rem !important;
+            font-weight: 700 !important;
+            color: #2E8B57 !important;
+            margin-bottom: 8px !important;
+        }
+
+        .qoffa-success-subtitle {
+            font-size: 0.95rem !important;
+            color: #666 !important;
+            margin-bottom: 24px !important;
+        }
+
+        .qoffa-popup-buttons {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+            width: 100% !important;
+        }
+
+        .qoffa-popup-btn {
+            padding: 12px 16px !important;
+            border-radius: 12px !important;
+            border: none !important;
+            font-family: 'Cairo', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 0.9rem !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            width: 100% !important;
+            text-decoration: none !important;
+            background: #ffffff !important;
+            color: #333 !important;
+        }
+
+        .qoffa-popup-btn-details {
+            background: #f0f8f0 !important;
+            color: #2E8B57 !important;
+            border: 1.5px solid #2E8B57 !important;
+        }
+
+        .qoffa-popup-btn-details:hover {
+            background: #e8f5e9 !important;
+            box-shadow: 0 4px 12px rgba(46, 139, 87, 0.2) !important;
+        }
+
+        .qoffa-popup-btn-close {
+            background: #f5f5f5 !important;
+            color: #666 !important;
+            border: none !important;
+        }
+
+        .qoffa-popup-btn-close:hover {
+            background: #eeeeee !important;
+        }
+
+        .qoffa-popup-btn-install {
+            background: linear-gradient(135deg, #2E8B57, #3CB371) !important;
+            color: white !important;
+            border: none !important;
+            box-shadow: 0 4px 12px rgba(46, 139, 87, 0.25) !important;
+        }
+
+        .qoffa-popup-btn-install:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 16px rgba(46, 139, 87, 0.35) !important;
+        }
+
+        .qoffa-popup-btn-install:disabled {
+            background: #cccccc !important;
+            cursor: not-allowed !important;
+            box-shadow: none !important;
+            color: #666 !important;
+        }
+
+        /* Details View */
+        .qoffa-details-view {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+            animation: viewFadeIn 0.3s ease !important;
+        }
+
+        .qoffa-details-header {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            margin-bottom: 8px !important;
+            font-size: 0.9rem !important;
+            color: #2E8B57 !important;
+            cursor: pointer !important;
+            font-weight: 600 !important;
+        }
+
+        .qoffa-details-header:hover {
+            text-decoration: underline !important;
+        }
+
+        .qoffa-info-section {
+            background: #f9f9f9 !important;
+            padding: 12px !important;
+            border-radius: 12px !important;
+            border-left: 3px solid #2E8B57 !important;
+        }
+
+        .qoffa-section-title {
+            font-weight: 700 !important;
+            color: #2E8B57 !important;
+            font-size: 0.95rem !important;
+            margin-bottom: 8px !important;
+        }
+
+        .qoffa-info-row {
+            display: flex !important;
+            justify-content: space-between !important;
+            padding: 6px 0 !important;
+            font-size: 0.85rem !important;
+            color: #555 !important;
+            border-bottom: 1px solid #eeeeee !important;
+        }
+
+        .qoffa-info-row:last-child {
+            border-bottom: none !important;
+        }
+
+        .qoffa-info-label {
+            font-weight: 600 !important;
+            color: #666 !important;
+        }
+
+        .qoffa-info-value {
+            color: #333 !important;
+        }
+
+        .qoffa-products-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+        }
+
+        .qoffa-product-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            padding: 8px !important;
+            font-size: 0.85rem !important;
+            color: #555 !important;
+            border-bottom: 1px solid #eeeeee !important;
+        }
+
+        .qoffa-product-item:last-child {
+            border-bottom: none !important;
+        }
+
+        .qoffa-totals-section {
+            background: linear-gradient(135deg, rgba(46, 139, 87, 0.05), rgba(60, 179, 113, 0.05)) !important;
+            padding: 12px !important;
+            border-radius: 12px !important;
+            margin-top: 4px !important;
+        }
+
+        .qoffa-total-row {
+            display: flex !important;
+            justify-content: space-between !important;
+            padding: 6px 0 !important;
+            font-size: 0.85rem !important;
+            color: #555 !important;
+        }
+
+        .qoffa-total-row.final {
+            font-weight: 800 !important;
+            color: #2E8B57 !important;
+            font-size: 1rem !important;
+            border-top: 1px solid rgba(46, 139, 87, 0.2) !important;
+            padding-top: 8px !important;
+            margin-top: 4px !important;
+        }
+        
+        @media (max-width: 768px) {
+            .qoffa-success-popup {
+                width: 95vw !important;
+                max-width: 360px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .qoffa-success-popup {
+                width: 96vw !important;
+                max-width: 320px !important;
+            }
+            .qoffa-success-icon {
+                width: 70px !important;
+                height: 70px !important;
+                font-size: 35px !important;
+            }
+            .qoffa-success-title {
+                font-size: 1.2rem !important;
+            }
+            .qoffa-popup-btn {
+                font-size: 0.85rem !important;
+                padding: 10px 14px !important;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .qoffa-popup-btn {
+                padding: 10px 12px !important;
+                font-size: 0.8rem !important;
+            }
+            .qoffa-info-row,
+            .qoffa-total-row {
+                font-size: 0.8rem !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .qoffa-success-popup {
+                width: 95vw !important;
+                max-width: 360px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .qoffa-success-popup {
+                width: 96vw !important;
+                max-width: 320px !important;
+            }
+            .qoffa-success-icon {
+                width: 70px !important;
+                height: 70px !important;
+                font-size: 35px !important;
+            }
+            .qoffa-success-title {
+                font-size: 1.2rem !important;
+            }
+            .qoffa-popup-btn {
+                font-size: 0.85rem !important;
+                padding: 10px 14px !important;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .qoffa-popup-btn {
+                padding: 10px 12px !important;
+                font-size: 0.8rem !important;
+            }
+            .qoffa-info-row,
+            .qoffa-total-row {
+                font-size: 0.8rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .order-grid { grid-template-columns: 1fr; }
+            .order-hero-title { font-size: 2rem; }
+            .form-actions { flex-direction: column; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (مطابق لـ products.html) -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.png" alt="Qoffa Smart" class="logo-img">
+                    <span class="logo-text">Qoffa Smart</span>
+                </a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="products.html" class="nav-link"><i class="fas fa-store"></i> المنتجات</a></li>
+                    <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    <li><a href="contact.html" class="nav-link"><i class="fas fa-phone-alt"></i> اتصل بنا</a></li>
+                    <li><a href="order.html" class="nav-link active"><i class="fas fa-shopping-cart"></i> الطلب</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Order Hero -->
+    <section class="order-hero">
+        <div class="container">
+            <div class="order-hero-content">
+                <h1 class="order-hero-title">إتمام طلبك</h1>
+                <p class="order-hero-subtitle">خطوة واحدة تفصلك عن توصيل المنتجات الطازجة إلى باب منزلك</p>
+                <div class="order-progress">
+                    <div class="progress-step active"><div class="step-number">1</div><div class="step-label">السلة</div></div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step active"><div class="step-number">2</div><div class="step-label">الطلب</div></div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step"><div class="step-number">3</div><div class="step-label">التأكيد</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Main -->
+    <div class="order-container">
+        <div class="order-grid">
+            <!-- Order Summary Card -->
+            <div class="order-summary-card" data-aos="fade-left" id="orderSummaryCard" style="display: none;">
+                <div class="order-summary-header">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h2>ملخص الطلب</h2>
+                </div>
+                <div class="order-items-container" id="orderItemsContainer">
+                    <div class="order-empty" id="orderEmpty">
+                        <div class="order-empty-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <h3>سلة التسوق فارغة</h3>
+                        <p>أضف بعض المنتجات إلى سلتك أولاً</p>
+                        <a href="products.html" class="btn btn-primary"><i class="fas fa-store"></i> تصفح المنتجات</a>
+                    </div>
+                </div>
+                <div class="order-summary-footer" id="orderSummaryFooter" style="display: none;">
+                    <div class="order-total-row"><span>المجموع الفرعي</span><span id="subtotalAmount">0 درهم</span></div>
+                    <div class="order-total-row"><span>رسوم التوصيل</span><span id="deliveryAmount">0 درهم</span></div>
+                    <div class="order-total-row total"><span>المجموع الكلي</span><span id="totalAmount">0 درهم</span></div>
+                    <div class="order-free-shipping-info" id="freeShippingInfo" style="display: none;">
+                        <p>🎉 <strong>توصيل مجاني!</strong> (الطلبات فوق 300 درهم)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Form Card -->
+            <div class="order-form-card" data-aos="fade-right">
+                <div class="order-form-header">
+                    <i class="fas fa-truck"></i>
+                    <h2>معلومات التوصيل</h2>
+                </div>
+                <div class="order-form-body">
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-user"></i> الاسم الكامل</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="06XXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-map-marker-alt"></i> العنوان</label>
+                            <input type="text" class="form-control" id="address" placeholder="الشارع، رقم البناية، الطابق..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-city"></i> الحي</label>
+                            <select class="form-control" id="neighborhood" required>
+                                <option value="">-- اختر الحي --</option>
+                                <option value="عين الشق">عين الشق</option>
+                                <option value="سيدي معروف">سيدي معروف</option>
+                                <option value="البرنوصي">البرنوصي</option>
+                                <option value="سباتة">سباتة</option>
+                                <option value="أنفا">أنفا</option>
+                                <option value="المعاريف">المعاريف</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-clock"></i> وقت التوصيل المقترح</label>
+                            <select class="form-control" id="deliveryTime" required>
+                                <option value="">-- اختر الوقت المناسب --</option>
+                                <option value="12:00 - 13:00">12:00 - 13:00</option>
+                                <option value="13:00 - 14:00">13:00 - 14:00</option>
+                                <option value="14:00 - 15:00">14:00 - 15:00</option>
+                                <option value="15:00 - 16:00">15:00 - 16:00</option>
+                                <option value="16:00 - 17:00">16:00 - 17:00</option>
+                                <option value="17:00 - 18:00">17:00 - 18:00</option>
+                                <option value="18:00 - 19:00">18:00 - 19:00</option>
+                                <option value="19:00 - 20:00">19:00 - 20:00</option>
+                                <option value="20:00 - 21:00">20:00 - 21:00</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-sticky-note"></i> ملاحظات</label>
+                            <textarea class="form-control form-textarea" id="notes" placeholder="ملاحظات إضافية..."></textarea>
+                        </div>
+                        <div class="free-shipping-banner">
+                            <p>🎉 احصل على توصيل مجاني لجميع الطلبات التي تتجاوز <strong>300 درهم</strong></p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" onclick="window.location.href='products.html'">
+                                <i class="fas fa-arrow-right"></i> العودة للمنتجات
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-check-circle"></i> إرسال الطلب
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggested Products -->
+        <section class="suggested-section" data-aos="fade-up">
+            <div class="suggested-header">
+                <h2><i class="fas fa-star"></i> منتجات قد تعجبك</h2>
+                <p>أضف المزيد من المنتجات الرائعة إلى طلبك</p>
+            </div>
+            <div class="products-grid" id="suggestedProductsGrid"></div>
+        </section>
+    </div>
+
+    <!-- Footer (مطابق لـ products.html) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/images/logo.png" alt="Qoffa Smart">
+                        <h3>Qoffa Smart</h3>
+                    </a>
+                    <p class="footer-description">
+                        منصة ذكية لتوصيل الخضر والفواكه الطازجة محليًا. نقدم حلًا مبتكرًا يجمع بين جودة المنتجات وتكنولوجيا التوصيل الحديثة لراحتك ورضاك.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/212668676565" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="products.html"><i class="fas fa-store"></i> جميع المنتجات</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>فئات المنتجات</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=fruits"><i class="fas fa-apple-alt"></i> فواكه طازجة</a></li>
+                        <li><a href="products.html?category=vegetables"><i class="fas fa-carrot"></i> خضروات الموسم</a></li>
+                        <li><a href="products.html?category=herbs"><i class="fas fa-leaf"></i> أعشاب وسلطات</a></li>
+                        <li><a href="products.html?category=bundles"><i class="fas fa-gift"></i> الباقات الجاهزة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>معلومات التواصل</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:+212668676565">+212668-676565</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <a href="https://wa.me/212668676565" target="_blank">واتساب: +212668-676565</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@qoffasmart.ma">info@qoffasmart.ma</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>يومياً: 8:00 صباحاً - 10:00 مساءً</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الدار البيضاء، المملكة المغربية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-policies">
+                    <a href="terms.html">الشروط والأحكام</a>
+                    <span>|</span>
+                    <a href="return-policy.html">سياسة الإرجاع</a>
+                </div>
+                <p>&copy; 2024 Qoffa Smart. جميع الحقوق محفوظة. | تصميم وتطوير بكل فخر واعتزاز</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/212668676565" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> سلة التسوق</h2>
+            <div class="cart-header-actions">
+                <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="total-indicator" id="totalIndicator">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                    <span class="total-icon">💰</span>
+                    <span class="total-text" id="sidebarTotalText">المجموع الإجمالي: 0.00 درهم</span>
+                </div>
+                <div class="min-order-msg" id="sidebarMinOrderMsg">الحد الأدنى للطلب هو 150 درهم</div>
+            </div>
+            <div class="cart-total"><span>المجموع:</span><span id="cartTotalPrice">0.00 درهم</span></div>
+            <button class="cart-checkout" id="cartCheckout">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">
+            <img src="assets/images/logo.png" alt="Qoffa Smart">
+        </div>
+        <div class="loader-spinner"></div>
+        <div class="loader-text">جاري التحميل...</div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="confirmation-modal">
+        <div class="confirmation-modal-content">
+            <div class="confirm-dialog-header">
+                <h2 class="confirm-dialog-title"><i class="fas fa-exclamation-circle"></i> تأكيد الإجراء</h2>
+            </div>
+            <div class="confirm-dialog-body">
+                <p class="confirm-dialog-message">
+                    هل أنت متأكد من حذف 
+                    <span id="confirmProductName">المنتج</span>
+                    من السلة؟
+                </p>
+            </div>
+            <div class="confirm-dialog-footer">
+                <button class="confirmation-btn confirmation-btn-cancel" onclick="cancelDelete()">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+                <button class="confirmation-btn confirmation-btn-delete" onclick="confirmDelete(window.deleteProductFromCart)">
+                    <i class="fas fa-trash"></i> حذف
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/image-optimizer.js"></script>
+    <script src="assets/js/confirmation-modal.js"></script>
+    <script src="assets/js/pwa-install-prompt.js"></script>
+    <script src="assets/js/order-success-popup.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js').catch(err => {
+                    console.log('Service Worker registration failed:', err);
+                });
+            });
+        }
+    </script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const BASEROW_TOKEN = 'OIEan8aAjLjoCoTXKO6Evd4cifbtqRf8';
+        const ORDERS_TABLE_ID = '852045';
+        const ORDERS_URL = `https://api.baserow.io/api/database/rows/table/${ORDERS_TABLE_ID}/?user_field_names=true`;
+
+        const VALID_NEIGHBORHOODS = ['عين الشق', 'سيدي معروف', 'البرنوصي', 'سباتة', 'أنفا', 'المعاريف'];
+        const VALID_DELIVERY_TIMES = ['12:00 - 13:00', '13:00 - 14:00', '14:00 - 15:00', '15:00 - 16:00', '16:00 - 17:00', '17:00 - 18:00', '18:00 - 19:00', '19:00 - 20:00', '20:00 - 21:00'];
+
+        let cart = JSON.parse(localStorage.getItem('qoffaCart')) || [];
+
+        function getOptimizedImage(url, options = {}) {
+            if (!url || url.includes('undefined') || url.includes('null')) return 'https://via.placeholder.com/300/2E8B57/ffffff?text=Qoffa';
+            if (url.includes('images.weserv.nl') || url.includes('assets/') || url.includes('placeholder')) return url;
+            const width = options.width || 300;
+            return `https://images.weserv.nl/?url=${encodeURIComponent(url)}&w=${width}&q=80&output=webp&l=9`;
+        }
+
+        function handleImageError(img) {
+            img.src = 'https://via.placeholder.com/300/2E8B57/ffffff?text=Qoffa';
+            img.onerror = null;
+        }
+
+        function formatUnits(item) {
+            const unit = item.unit || 'كجم';
+            if (unit === 'kg' || unit === 'كيلو') return 'كجم';
+            if (unit === 'piece' || unit === 'وحدة' || unit === 'pieces') return 'وحدة';
+            if (unit === 'bunch' || unit === 'حزمة' || unit === 'bunches') return 'حزمة';
+            return unit;
+        }
+
+        function formatQuantity(item) {
+            const unit = formatUnits(item);
+            const qty = parseFloat(item.quantity || 1);
+            return unit === 'كجم' ? qty.toFixed(1) : Math.floor(qty);
+        }
+
+        function formatProductsDetails(cartItems) {
+            if (!cartItems?.length) return '';
+            return cartItems.map(item =>
+                `🔸 ${item.name_fr || item.name || 'منتج'} - ${formatQuantity(item)} ${formatUnits(item)} - ${parseFloat(item.price || 0).toFixed(0)} درهم`
+            ).join('\n');
+        }
+
+        function validateMoroccanPhone(phone) {
+            return phone ? /^(06|07|05)\d{8}$/.test(phone.replace(/\s/g, '')) : true;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span><i class="fas ${icons[type] || 'fa-info-circle'}"></i> ${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // ==================== CART FUNCTIONS ====================
+        function saveCart() {
+            localStorage.setItem('qoffaCart', JSON.stringify(cart));
+            updateOrderSummary();
+            updateCartSidebar();
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = count);
+        }
+
+        function updateOrderSummary() {
+            const container = document.getElementById('orderItemsContainer');
+            const footer = document.getElementById('orderSummaryFooter');
+            const emptyDiv = document.getElementById('orderEmpty');
+            const summaryCard = document.getElementById('orderSummaryCard');
+
+            if (!cart.length) {
+                if (emptyDiv) emptyDiv.style.display = 'block';
+                if (footer) footer.style.display = 'none';
+                if (summaryCard) summaryCard.style.display = 'none';
+                return;
+            }
+
+            if (emptyDiv) emptyDiv.style.display = 'none';
+            if (footer) footer.style.display = 'block';
+            if (summaryCard) summaryCard.style.display = 'block';
+
+            let html = '<div class="order-items-list">';
+            let subtotal = 0;
+
+            cart.forEach((item, idx) => {
+                const qty = item.quantity || 1;
+                const price = item.price || 0;
+                const total = price * qty;
+                subtotal += total;
+
+                let img = item.image;
+                if (img && !img.includes('placeholder') && !img.includes('assets/images')) {
+                    img = getOptimizedImage(img, { width: 80, quality: 75 });
+                }
+
+                html += `
+                    <div class="order-item">
+                        <button class="order-item-remove" onclick="removeCartItem(${idx})" title="حذف">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <div class="order-item-image">
+                            <img src="${img || 'https://via.placeholder.com/80'}" alt="${item.name}" loading="lazy" onerror="handleImageError(this)">
+                        </div>
+                        <div class="order-item-details">
+                            <h4 class="order-item-name">${item.name}</h4>
+                            <div class="order-item-specs">
+                                <span>${price.toFixed(2)} درهم/${item.unit || 'كجم'}</span>
+                                <span>الكمية: ${qty} ${item.unit || 'كجم'}</span>
+                            </div>
+                        </div>
+                        <div class="order-item-total">${total.toFixed(2)} درهم</div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+
+            const delivery = subtotal >= 300 ? 0 : 20;
+            document.getElementById('subtotalAmount').textContent = subtotal.toFixed(2) + ' درهم';
+            document.getElementById('deliveryAmount').textContent = delivery === 0 ? 'مجاني' : delivery + ' درهم';
+            document.getElementById('totalAmount').textContent = (subtotal + delivery).toFixed(2) + ' درهم';
+
+            const freeShippingInfo = document.getElementById('freeShippingInfo');
+            if (freeShippingInfo) freeShippingInfo.style.display = delivery === 0 ? 'block' : 'none';
+        }
+
+        window.removeCartItem = function(productId, productName) {
+            const productIdNum = parseInt(productId);
+            const productToRemove = cart.find(item => parseInt(item.id) === productIdNum);
+            
+            if (productToRemove) {
+                showConfirmationModal(productIdNum, productToRemove.name || productName);
+            }
+        };
+
+        function updateCartSidebar() {
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotalPrice');
+            const totalText = document.getElementById('sidebarTotalText');
+            const minOrderMsg = document.getElementById('sidebarMinOrderMsg');
+
+            if (!container) return;
+
+            if (!cart.length) {
+                container.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-cart fa-3x"></i><p>السلة فارغة</p><a href="products.html" class="btn btn-primary">تصفح المنتجات</a></div>';
+                if (totalEl) totalEl.textContent = '0.00 درهم';
+                if (totalText) totalText.textContent = 'المجموع الإجمالي: 0.00 درهم';
+                if (minOrderMsg) minOrderMsg.style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                total += item.price * (item.quantity || 1);
+                const img = (item.image && typeof getOptimizedImage === 'function')
+                    ? getOptimizedImage(item.image, { width: 80, quality: 75 })
+                    : (item.image || 'https://via.placeholder.com/80');
+                return `<div class="cart-item" style="position: relative;">
+                    <button class="cart-item-remove" onclick="removeCartItem('${item.id}', '${item.name.replace(/'/g, "\\'")}')">🗑️</button>
+                    <img src="${img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/80'" class="cart-item-img">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price.toFixed(2)} درهم</div>
+                        <span>الكمية: ${item.quantity || 1} ${item.unit || 'كجم'}</span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            if (totalEl) totalEl.textContent = total.toFixed(2) + ' درهم';
+            if (totalText) totalText.textContent = `المجموع الإجمالي: ${total.toFixed(2)} درهم`;
+            if (minOrderMsg) minOrderMsg.style.display = total < 150 ? 'block' : 'none';
+
+            const checkoutBtn = document.getElementById('cartCheckout');
+            if (checkoutBtn) {
+                checkoutBtn.disabled = total < 150;
+                checkoutBtn.style.opacity = total < 150 ? '0.5' : '1';
+                checkoutBtn.style.cursor = total < 150 ? 'not-allowed' : 'pointer';
+            }
+        }
+
+        // ==================== DELIVERY INFO PERSISTENCE ====================
+        function saveDeliveryInfo() {
+            const info = {
+                fullName: document.getElementById('fullName')?.value || '',
+                phone: document.getElementById('phone')?.value || '',
+                address: document.getElementById('address')?.value || '',
+                neighborhood: document.getElementById('neighborhood')?.value || '',
+                deliveryTime: document.getElementById('deliveryTime')?.value || ''
+            };
+            localStorage.setItem('qoffaDeliveryInfo', JSON.stringify(info));
+        }
+
+        function loadDeliveryInfo() {
+            try {
+                const info = JSON.parse(localStorage.getItem('qoffaDeliveryInfo'));
+                if (info) {
+                    Object.entries(info).forEach(([id, val]) => {
+                        const el = document.getElementById(id);
+                        if (el && val) el.value = val;
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // ==================== SUBMIT ORDER ====================
+        async function submitOrder(event) {
+            event.preventDefault();
+
+            if (!cart.length) return showToast('السلة فارغة! أضف منتجات أولاً', 'error');
+
+            const cartTotal = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+            if (cartTotal < 150) return showToast(`الحد الأدنى للطلب 150 درهم (المجموع: ${cartTotal.toFixed(2)} درهم)`, 'warning');
+
+            const fullName = document.getElementById('fullName')?.value.trim();
+            const phone = document.getElementById('phone')?.value.trim();
+            const address = document.getElementById('address')?.value.trim();
+            const neighborhood = document.getElementById('neighborhood')?.value;
+            const deliveryTime = document.getElementById('deliveryTime')?.value;
+            const notes = document.getElementById('notes')?.value.trim();
+
+            if (!fullName || !address || !neighborhood || !deliveryTime) return showToast('يرجى ملء جميع الحقول المطلوبة', 'error');
+            if (phone && !validateMoroccanPhone(phone)) return showToast('رقم الهاتف غير صالح', 'warning');
+
+            saveDeliveryInfo();
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price || 0) * (item.quantity || 1), 0);
+            const deliveryFee = subtotal >= 300 ? 0 : 20;
+            const total = subtotal + deliveryFee;
+
+            const orderData = { fullName, phone: phone || '', address, neighborhood, deliveryTime, notes: notes || '', subtotal, deliveryFee, total, cartTotal };
+
+            const loader = document.getElementById('loader');
+            const submitBtn = document.getElementById('submitBtn');
+            if (loader) loader.style.display = 'flex';
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(ORDERS_URL, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Token ${BASEROW_TOKEN}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        'الاسم الكامل': orderData.fullName,
+                        'رقم الهاتف': orderData.phone,
+                        'العنوان': orderData.address,
+                        'الحي': orderData.neighborhood,
+                        'وقت التوصيل المقترح': orderData.deliveryTime,
+                        'تفاصيل المنتجات': formatProductsDetails(cart),
+                        'المجموع الفرعي': orderData.subtotal,
+                        'رسوم التوصيل': orderData.deliveryFee,
+                        'المجموع الكلي': orderData.total,
+                        'إجمالي السعر': orderData.cartTotal,
+                        'تاريخ الطلب': new Date().toISOString().split('T')[0],
+                        'حالة الطلب': 'قيد التحضير',
+                        'ملاحظات': orderData.notes
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    const orderId = result.id || 'N/A';
+                    
+                    // Save order to localStorage for future reference
+                    localStorage.setItem('qoffa_last_order', JSON.stringify({
+                        orderId: orderId,
+                        clientName: orderData.fullName,
+                        orderDate: new Date().toISOString(),
+                        items: cart.map(item => ({ productId: item.id, productName: item.name, price: item.price, quantity: item.quantity || 1, unit: item.unit })),
+                        total: orderData.total
+                    }));
+
+                    if (loader) loader.style.display = 'none';
+                    if (submitBtn) submitBtn.disabled = false;
+
+                    // Show post-order popup instead of toast + redirect
+                    showOrderSuccessPopup(orderId, orderData, cart);
+
+                    // Don't clear cart immediately - user can review in popup
+                    // Cart will be cleared when they close the popup and redirect
+                } else {
+                    throw new Error('فشل في إرسال الطلب');
+                }
+            } catch (error) {
+                console.error('Order submission error:', error);
+                showToast('حدث خطأ أثناء إرسال الطلب', 'error');
+                if (loader) loader.style.display = 'none';
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        // ==================== SUGGESTED PRODUCTS ====================
+        async function loadSuggestedProducts() {
+            const grid = document.getElementById('suggestedProductsGrid');
+            if (!grid) return;
+            grid.innerHTML = '<div style="text-align:center;padding:30px;"><i class="fas fa-spinner fa-spin"></i> جاري التحميل...</div>';
+
+            try {
+                const response = await fetch('https://api.baserow.io/api/database/rows/table/882093/?user_field_names=true&size=20', {
+                    headers: { 'Authorization': `Token ${BASEROW_TOKEN}` }
+                });
+                if (!response.ok) throw new Error('فشل التحميل');
+
+                const data = await response.json();
+                const shuffled = data.results.sort(() => 0.5 - Math.random());
+                const products = shuffled.slice(0, 5).map(p => ({
+                    id: p.id,
+                    name: p.name || 'منتج',
+                    name_fr: p.name_fr || p.name,
+                    price: parseFloat(p.price) || 0,
+                    unit: p.unit || p.Unit || 'كجم',
+                    image: (p.product_image?.[0]?.url)
+                        ? getOptimizedImage(p.product_image[0].url, { width: 250, quality: 80 })
+                        : 'https://via.placeholder.com/250/2E8B57/ffffff?text=Qoffa'
+                }));
+
+                grid.innerHTML = products.map(p => `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="handleImageError(this)">
+                        </div>
+                        <div class="card-content">
+                            <div class="product-fr">${p.name_fr} <span class="unit-badge">${p.unit}</span></div>
+                            <div class="price">${p.price.toFixed(2)} درهم</div>
+                            <button class="add-to-cart" onclick="addSuggestedToCart(${p.id}, '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.unit.replace(/'/g, "\\'")}', '${(p.image || '').replace(/'/g, "\\'")}')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch {
+                grid.innerHTML = '<div style="text-align:center;padding:30px;color:#888;">لا توجد منتجات مقترحة</div>';
+            }
+        }
+
+        window.addSuggestedToCart = function(id, name, price, unit, image) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + 1;
+            } else {
+                cart.push({ id, name, name_fr: name, price, quantity: 1, unit: unit || 'كجم', image: image || null });
+            }
+            saveCart();
+            showToast(`✅ تم إضافة ${name}`, 'success');
+        };
+
+        // ==================== DELETE PRODUCT ====================
+        window.deleteProductFromCart = function(productId, productName) {
+            cart = cart.filter(item => parseInt(item.id) !== productId);
+            saveCart();
+            const cartSidebar = document.getElementById('cartSidebar');
+            if (cartSidebar && !cartSidebar.classList.contains('active')) {
+                cartSidebar.classList.add('active');
+            }
+            showToast(productName ? `✅ تم إزالة ${productName} من السلة` : 'تم إزالة المنتج من السلة', 'success');
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDeliveryInfo();
+            updateOrderSummary();
+            updateCartSidebar();
+            updateCartCount();
+            loadSuggestedProducts();
+
+            ['fullName', 'phone', 'address', 'neighborhood', 'deliveryTime'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', saveDeliveryInfo);
+                    el.addEventListener('change', saveDeliveryInfo);
+                }
+            });
+
+            document.getElementById('orderForm')?.addEventListener('submit', submitOrder);
+
+            document.getElementById('cartBtn')?.addEventListener('click', () => {
+                const sidebar = document.getElementById('cartSidebar');
+                if (sidebar) sidebar.classList.toggle('active');
+            });
+
+            document.getElementById('cartClose')?.addEventListener('click', () => {
+                document.getElementById('cartSidebar')?.classList.remove('active');
+            });
+
+            document.getElementById('cartCheckout')?.addEventListener('click', () => {
+                if (cart.length === 0) return showToast('السلة فارغة!', 'error');
+                window.location.href = 'order.html';
+            });
+
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+                document.getElementById('navMenu')?.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('navMenu')?.classList.remove('active');
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('mainHeader');
+                if (header) header.classList.toggle('scrolled', window.scrollY > 50);
+
+                const backToTop = document.getElementById('backToTop');
+                if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 300);
+            });
+
+            document.getElementById('backToTop')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            document.addEventListener('click', (e) => {
+                const sidebar = document.getElementById('cartSidebar');
+                const cartBtn = document.getElementById('cartBtn');
+                if (sidebar && sidebar.classList.contains('active')) {
+                    if (!sidebar.contains(e.target) && !cartBtn.contains(e.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+
+            const loader = document.getElementById('loader');
+            if (loader) setTimeout(() => { loader.style.display = 'none'; }, 300);
+        });
+    </script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js').catch(err => {
+                    console.log('Service Worker registration failed:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

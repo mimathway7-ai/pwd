@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qoffa Smart - الباقات والعروض</title>
+    
+    <!-- Favicon & PWA Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/PWA/android/launchericon-48x48.png">
+    <link rel="apple-touch-icon" href="assets/PWA/ios/180.png">
+    
+    <!-- PWA Manifest & Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2E8B57">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Qoffa Smart">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/cart.css">
+    <link rel="stylesheet" href="assets/css/paniers-style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ==================== HEADER (نفس Header الموجود في products.html) ==================== -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.png" alt="Qoffa Smart" class="logo-img">
+                    <span class="logo-text">Qoffa Smart</span>
+                </a>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="products.html" class="nav-link"><i class="fas fa-store"></i> المنتجات</a></li>
+                    <li><a href="paniers.html" class="nav-link active"><i class="fas fa-gift"></i> الباقات</a></li>
+                    <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    <li><a href="contact.html" class="nav-link"><i class="fas fa-phone-alt"></i> اتصل بنا</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="bundles-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">🎁 الباقات والعروض</h1>
+                <p class="hero-subtitle">باقات متنوعة جاهزة، وفر وقتك ومالك مع أفضل المنتجات الطازجة</p>
+                <div class="hero-features">
+                    <span><i class="fas fa-check-circle"></i> توفير حتى 30%</span>
+                    <span><i class="fas fa-check-circle"></i> منتجات طازجة يومياً</span>
+                    <span><i class="fas fa-check-circle"></i> توصيل سريع</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الباقات ==================== -->
+    <section class="bundles-section" id="bundlesSection">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">اختر باقتك المفضلة</h2>
+                <p class="section-desc">باقات مصممة خصيصًا لتلبية احتياجاتك اليومية والأسبوعية</p>
+            </div>
+            
+            <!-- فلتر الباقات -->
+            <div class="bundles-filter" id="bundlesFilter">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th-large"></i> الكل
+                </button>
+                <button class="filter-btn" data-filter="daily">
+                    <i class="fas fa-calendar-day"></i> يومية
+                </button>
+                <button class="filter-btn" data-filter="family">
+                    <i class="fas fa-users"></i> عائلية
+                </button>
+                <button class="filter-btn" data-filter="gift">
+                    <i class="fas fa-gift"></i> هدايا
+                </button>
+                <button class="filter-btn" data-filter="premium">
+                    <i class="fas fa-crown"></i> مميزة
+                </button>
+            </div>
+            
+            <!-- شبكة الباقات -->
+            <div class="bundles-grid" id="bundlesGrid">
+                <!-- يتم ملؤها ديناميكياً عبر JavaScript -->
+            </div>
+            
+            <!-- رسالة في حالة عدم وجود باقات -->
+            <div class="no-products" id="noBundles" style="display: none;">
+                <i class="fas fa-box-open"></i>
+                <p>لا توجد باقات متاحة حالياً في هذا التصنيف</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم لماذا تختار باقاتنا ==================== -->
+    <section class="why-bundles">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لماذا تختار باقات Qoffa؟</h2>
+                <p class="section-desc">مزايا حصرية تجعلك تستفيد أكثر</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-piggy-bank"></i></div>
+                    <h3>توفير مضمون</h3>
+                    <p>وفر حتى 30% مقارنة بشراء المنتجات بشكل منفرد</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3>وقت أقل</h3>
+                    <p>باقة واحدة جاهزة تغطي جميع احتياجاتك بدون عناء الاختيار</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>طازجة دائماً</h3>
+                    <p>منتجات طازجة يومياً من المزارع المحلية مباشرة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                    <h3>توصيل مجاني</h3>
+                    <p>توصيل مجاني لجميع الباقات داخل الدار البيضاء</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== مودال تفاصيل الباقة ==================== -->
+    <div class="bundle-modal-overlay" id="bundleModalOverlay">
+        <div class="bundle-modal">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-content" id="modalContent">
+                <!-- يتم ملؤها ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER (نفس Footer الموجود في products.html) ==================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/images/logo.png" alt="Qoffa Smart">
+                        <h3>Qoffa Smart</h3>
+                    </a>
+                    <p class="footer-description">
+                        منصة ذكية لتوصيل الخضر والفواكه الطازجة محليًا. نقدم حلًا مبتكرًا يجمع بين جودة المنتجات وتكنولوجيا التوصيل الحديثة لراحتك ورضاك.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/212668676565" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="products.html"><i class="fas fa-store"></i> جميع المنتجات</a></li>
+                        <li><a href="paniers.html"><i class="fas fa-gift"></i> الباقات والعروض</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>فئات المنتجات</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=fruits"><i class="fas fa-apple-alt"></i> فواكه طازجة</a></li>
+                        <li><a href="products.html?category=vegetables"><i class="fas fa-carrot"></i> خضروات الموسم</a></li>
+                        <li><a href="products.html?category=herbs"><i class="fas fa-leaf"></i> أعشاب وسلطات</a></li>
+                        <li><a href="paniers.html"><i class="fas fa-gift"></i> الباقات الجاهزة</a></li>
+                        <li><a href="#"><i class="fas fa-percent"></i> العروض الخاصة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>معلومات التواصل</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <a href="tel:+212668676565">+212668-676565</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <a href="https://wa.me/212668676565" target="_blank">واتساب: <span style="direction: ltr; unicode-bidi: embed;">+212668-676565</span></a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <a href="mailto:info@qoffasmart.ma">info@qoffasmart.ma</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>يومياً: 8:00 صباحاً - 10:00 مساءً</div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>الدار البيضاء، المملكة المغربية</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-policies">
+                    <a href="terms.html">الشروط والأحكام</a>
+                    <span>|</span>
+                    <a href="return-policy.html">سياسة الإرجاع</a>
+                </div>
+                <p>&copy; 2024 Qoffa Smart. جميع الحقوق محفوظة. | تصميم وتطوير بكل فخر واعتزاز</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING BUTTONS ==================== -->
+    <a href="https://wa.me/212668676565" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
+
+    <!-- ==================== CART SIDEBAR ==================== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">
+                <i class="fas fa-shopping-cart"></i> 
+                سلة التسوق
+            </h2>
+            <div class="cart-header-actions">
+                <button class="cart-close" id="cartClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty">
+                <i class="fas fa-shopping-cart fa-3x"></i>
+                <p>السلة فارغة</p>
+                <a href="products.html" class="btn btn-primary">تصفح المنتجات</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="total-indicator" id="totalIndicator">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                    <span class="total-icon">💰</span>
+                    <span class="total-text" id="sidebarTotalText">المجموع الإجمالي: 0.00 درهم</span>
+                </div>
+                <div class="min-order-msg" id="sidebarMinOrderMsg">الحد الأدنى للطلب هو 150 درهم</div>
+            </div>
+            <div class="cart-total"><span>المجموع:</span><span id="cartTotalPrice">0.00 درهم</span></div>
+            <button class="cart-checkout" id="cartCheckout">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== LOADER ==================== -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">
+            <img src="assets/images/logo.png" alt="Qoffa Smart">
+        </div>
+        <div class="loader-spinner"></div>
+        <div class="loader-text">جاري تحميل الباقات...</div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- Complete Cart System -->
+    <script src="assets/js/cart-complete.js"></script>
+    
+    <script src="assets/js/paniers-script.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js').catch(err => {
+                    console.log('Service Worker registration failed:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

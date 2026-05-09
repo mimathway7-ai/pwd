@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qoffa Smart - المدونة</title>
+    
+    <!-- Favicon & PWA Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/PWA/android/launchericon-48x48.png">
+    <link rel="apple-touch-icon" href="assets/PWA/ios/180.png">
+    
+    <!-- PWA Manifest & Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2E8B57">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Qoffa Smart">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/cart.css">
+    <link rel="stylesheet" href="assets/css/blog.css">
+    <link rel="stylesheet" href="assets/css/reorder-popup.css">
+</head>
+<body class="blog-page">
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.png" alt="Qoffa Smart" class="logo-img">
+                    <span class="logo-text">Qoffa Smart</span>
+                </a>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="products.html" class="nav-link"><i class="fas fa-store"></i> المنتجات</a></li>
+                    <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    <li><a href="contact.html" class="nav-link"><i class="fas fa-phone-alt"></i> اتصل بنا</a></li>
+                    <li><a href="blog.html" class="nav-link active"><i class="fas fa-blog"></i> المدونة</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="blog-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title animate__animated animate__fadeInDown">مدونة Qoffa Smart</h1>
+                <p class="hero-subtitle animate__animated animate__fadeInUp">نصائح، إرشادات، وأخبار عن عالم الخضروات والفواكه الطازجة</p>
+                <div class="hero-search">
+                    <input type="text" placeholder="ابحث في المدونة...">
+                    <button><i class="fas fa-search"></i> بحث</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="blog-categories">
+        <div class="container">
+            <div class="categories-wrapper">
+                <a href="#" class="category-chip active"><i class="fas fa-newspaper"></i> الكل</a>
+                <a href="#" class="category-chip"><i class="fas fa-apple-alt"></i> فواكه</a>
+                <a href="#" class="category-chip"><i class="fas fa-carrot"></i> خضروات</a>
+                <a href="#" class="category-chip"><i class="fas fa-leaf"></i> أعشاب</a>
+                <a href="#" class="category-chip"><i class="fas fa-calendar-alt"></i> موسمية</a>
+                <a href="#" class="category-chip"><i class="fas fa-lightbulb"></i> نصائح</a>
+                <a href="#" class="category-chip"><i class="fas fa-map-marker-alt"></i> مدن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon Section -->
+    <section class="coming-soon-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">المدونة قريباً</h2>
+                <p class="section-subtitle">نعمل على إعداد محتوى قيم ومفيد لكم حول المنتجات الطازجة والصحية</p>
+            </div>
+            <div class="coming-soon-card" data-aos="fade-up">
+                <div class="coming-soon-icon">
+                    <i class="fas fa-blog"></i>
+                </div>
+                <h2 class="coming-soon-title">المدونة قيد الإعداد</h2>
+                <p class="coming-soon-text">
+                    نحن نعمل على تجهيز محتوى قيم ومفيد لكم. سنقدم قريباً مقالات حصرية عن:
+                </p>
+                <div class="coming-soon-highlight">
+                    <p>📝 نصائح لاختيار الخضروات والفواكه الطازجة</p>
+                    <p>🥗 وصفات صحية باستخدام المنتجات الموسمية</p>
+                    <p>🚚 معلومات عن مناطق التوصيل والخدمات</p>
+                    <p>💡 فوائد المنتجات العضوية للصحة</p>
+                </div>
+                
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="countdownDays">29</div>
+                        <div class="countdown-label">أيام</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="countdownHours">23</div>
+                        <div class="countdown-label">ساعات</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="countdownMinutes">58</div>
+                        <div class="countdown-label">دقائق</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="countdownSeconds">48</div>
+                        <div class="countdown-label">ثواني</div>
+                    </div>
+                </div>
+                
+                <p class="coming-soon-text">
+                    كن أول من يعلم عند إطلاق المدونة! اشترك الآن ليصلك كل جديد.
+                </p>
+                
+                <form class="notify-form" id="notifyForm">
+                    <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+                    <button type="submit">أخبرني عند الإطلاق <i class="fas fa-bell"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content" data-aos="zoom-in">
+                <div class="section-header">
+                    <h2 class="section-title">اشترك في نشرتنا البريدية</h2>
+                    <p class="section-subtitle">احصل على أحدث المقالات، نصائح التغذية، وعروض حصرية مباشرة إلى بريدك الإلكتروني</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+                    <button type="submit">اشترك الآن <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/images/logo.png" alt="Qoffa Smart">
+                        <h3>Qoffa Smart</h3>
+                    </a>
+                    <p class="footer-description">منصة ذكية لتوصيل الخضر والفواكه الطازجة محليًا.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="products.html"><i class="fas fa-store"></i> جميع المنتجات</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>فئات المنتجات</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html#fruits"><i class="fas fa-apple-alt"></i> فواكه طازجة</a></li>
+                        <li><a href="products.html#vegetables"><i class="fas fa-carrot"></i> خضروات الموسم</a></li>
+                        <li><a href="products.html#herbs"><i class="fas fa-leaf"></i> أعشاب وسلطات</a></li>
+                        <li><a href="#"><i class="fas fa-gift"></i> الباقات الجاهزة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>معلومات التواصل</h4>
+                    <div class="contact-info">
+                        <div class="contact-item"><i class="fas fa-phone-alt"></i> <a href="tel:+212668676565">+212 668-676565</a></div>
+                        <div class="contact-item"><i class="fab fa-whatsapp"></i> <a href="https://wa.me/212668676565">واتساب: <span style="direction: ltr; unicode-bidi: embed;">+212668-676565</span></a></div>
+                        <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:info@qoffasmart.ma">info@qoffasmart.ma</a></div>
+                        <div class="contact-item"><i class="fas fa-clock"></i> يومياً: 8:00 ص - 10:00 م</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-policies">
+                    <a href="terms.html">الشروط والأحكام</a>
+                    <span>|</span>
+                    <a href="return-policy.html">سياسة الإرجاع</a>
+                </div>
+                <p>&copy; 2024 Qoffa Smart. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/212668676565" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> سلة التسوق</h2>
+            <div class="cart-header-actions">
+                <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="total-indicator" id="totalIndicator">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                    <span class="total-icon">💰</span>
+                    <span class="total-text" id="sidebarTotalText">المجموع الإجمالي: 0.00 درهم</span>
+                </div>
+                <div class="min-order-msg" id="sidebarMinOrderMsg">الحد الأدنى للطلب هو 150 درهم</div>
+            </div>
+            <div class="cart-total"><span>المجموع:</span><span id="cartTotalPrice">0.00 درهم</span></div>
+            <button class="cart-checkout" id="cartCheckout">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">
+            <img src="assets/images/logo.png" alt="Qoffa Smart">
+        </div>
+        <div class="loader-spinner"></div>
+        <div class="loader-text">جاري التحميل...</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="assets/js/image-optimizer.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/last-order-tracker.js"></script>
+    <script src="assets/js/reorder-popup.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // Cart Functions
+        let cart = JSON.parse(localStorage.getItem('qoffaCart')) || [];
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.borderRightColor = type === 'success' ? '#4CAF50' : '#FF5252';
+            toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = count);
+            localStorage.setItem('qoffaCart', JSON.stringify(cart));
+        }
+
+        function updateCartSidebar() {
+            const container = document.getElementById('cartItems');
+            if (!container) return;
+            if (cart.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:50px;"><i class="fas fa-shopping-cart fa-3x"></i><p>السلة فارغة</p><a href="products.html" style="display:inline-block; padding:12px 24px; background:#2E8B57; color:white; text-decoration:none; border-radius:8px;">تصفح المنتجات</a></div>';
+                document.getElementById('cartTotalPrice').textContent = '0.00 درهم';
+                return;
+            }
+            let html = '';
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * (item.quantity || 1);
+                total += itemTotal;
+                html += `<div style="display:flex; gap:12px; padding:12px; background:#f8f9fa; border-radius:8px; margin-bottom:12px;">
+                            <img src="${item.image}" style="width:60px; height:60px; object-fit:cover; border-radius:8px;">
+                            <div style="flex:1;"><div style="font-weight:600;">${item.name_fr || item.name}</div><div style="color:#2E8B57;">${item.price} درهم</div></div>
+                         </div>`;
+            });
+            container.innerHTML = html;
+            document.getElementById('cartTotalPrice').textContent = total.toFixed(2) + ' درهم';
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        updateCartCount();
+        updateCartSidebar();
+
+        // Header scroll
+        const header = document.getElementById('mainHeader');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+            if (window.scrollY > 300) backToTop.classList.add('visible');
+            else backToTop.classList.remove('visible');
+        });
+
+        backToTop.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        mobileMenuBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => navMenu.classList.remove('active'));
+        });
+
+        // Cart events
+        document.getElementById('cartBtn').addEventListener('click', toggleCart);
+        document.getElementById('cartClose').addEventListener('click', toggleCart);
+        document.getElementById('cartCheckout').addEventListener('click', () => window.location.href = 'order.html');
+
+        // Countdown timer
+        function updateCountdown() {
+            const target = new Date();
+            target.setDate(target.getDate() + 30);
+            const now = new Date();
+            const diff = target - now;
+            if (diff <= 0) return;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (86400000)) / 3600000);
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            document.getElementById('countdownDays').textContent = days;
+            document.getElementById('countdownHours').textContent = hours;
+            document.getElementById('countdownMinutes').textContent = minutes;
+            document.getElementById('countdownSeconds').textContent = seconds;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Forms
+        document.getElementById('notifyForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('تم التسجيل! سنخبرك عند الإطلاق', 'success');
+            e.target.reset();
+        });
+        document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('شكراً لتسجيلك! سنرسل لك آخر التحديثات', 'success');
+            e.target.reset();
+        });
+
+        // Category chips
+        document.querySelectorAll('.category-chip').forEach(chip => {
+            chip.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast('المدونة قيد الإعداد حالياً، قريباً جداً', 'info');
+            });
+        });
+
+        // Search
+        document.querySelector('.hero-search button')?.addEventListener('click', () => {
+            showToast('المدونة قيد الإعداد حالياً', 'info');
+        });
+
+        // Fonction de suppression avec callback
+        window.deleteProductFromCart = function(productId, productName) {
+            cart = cart.filter(item => parseInt(item.id) !== productId);
+            saveCart();
+            renderCartItems();
+            updateCartSidebar();
+            // Keep cart sidebar open after deletion
+            const cartSidebar = document.getElementById('cartSidebar');
+            if (cartSidebar && !cartSidebar.classList.contains('active')) {
+                cartSidebar.classList.add('active');
+            }
+            const message = productName ? `✅ تم إزالة ${productName} من السلة` : 'تم إزالة المنتج من السلة';
+            showToast(message, 'success');
+        };
+    </script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js').catch(err => {
+                    console.log('Service Worker registration failed:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
